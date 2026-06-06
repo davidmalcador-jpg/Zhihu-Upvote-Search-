@@ -1,0 +1,13 @@
+# Edge/Chrome browser profile data
+.edge-*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

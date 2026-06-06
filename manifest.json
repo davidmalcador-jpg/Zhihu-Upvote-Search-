@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "知乎赞同搜索",
+  "version": "1.0.0",
+  "description": "抓取并全文搜索知乎赞同过的文章和回答",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://zhihu.com/*",
+    "https://*.zhihu.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "知乎赞同搜索",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://zhihu.com/*", "https://*.zhihu.com/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

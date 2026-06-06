@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知乎赞同搜索</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">🔍 知乎赞同搜索</h1>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="输入关键词搜索赞同过的文章..."
+        autocomplete="off"
+        disabled
+      />
+      <button id="clearSearchBtn" class="clear-btn" title="清除搜索">✕</button>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar">
+      <span id="statusText">尚未同步数据</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions" id="actions">
+      <button id="syncBtn" class="btn btn-primary">
+        <span class="btn-icon">🔄</span>
+        <span id="syncBtnText">开始同步</span>
+      </button>
+      <button id="clearBtn" class="btn btn-danger" disabled>
+        <span class="btn-icon">🗑</span>
+        清除数据
+      </button>
+    </div>
+
+    <!-- Progress Bar (hidden by default) -->
+    <div class="progress-container" id="progressContainer" style="display: none;">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressPercent">0%</span>
+        <span id="progressDetail"></span>
+      </div>
+    </div>
+
+    <!-- Search Results -->
+    <div class="results-area" id="resultsArea">
+      <div class="results-header" id="resultsHeader" style="display: none;">
+        <span class="results-count" id="resultsCount"></span>
+      </div>
+      <div class="results-list" id="resultsList"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">尚未同步数据</div>
+        <div class="empty-desc">
+          点击「开始同步」按钮从知乎抓取你所有赞同过的文章和回答。
+        </div>
+      </div>
+
+      <!-- No Results State -->
+      <div class="no-results" id="noResults" style="display: none;">
+        <div class="empty-icon">🔎</div>
+        <div class="empty-title">未找到匹配内容</div>
+        <div class="empty-desc" id="noResultsDesc"></div>
+      </div>
+
+      <!-- Searching Indicator -->
+      <div class="searching" id="searchingIndicator" style="display: none;">
+        <div class="spinner"></div>
+        搜索中...
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="footerStats"></span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
