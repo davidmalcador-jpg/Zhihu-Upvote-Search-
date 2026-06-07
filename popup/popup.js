@@ -165,6 +165,10 @@ async function onStartSync() {
   // 更新UI为同步中
   setUIState('syncing');
 
+  // 开始轮询进度（必须在start_sync之前启动，因为content script的start_sync
+  // 会阻塞到同步全部完成才返回，之后才开始轮询就看不到实时进度了）
+  startPolling();
+
   try {
     const result = await chrome.runtime.sendMessage({ action: 'start_sync' });
 
@@ -173,9 +177,6 @@ async function onStartSync() {
       await refreshStatus();
       return;
     }
-
-    // 开始轮询进度
-    startPolling();
 
   } catch (e) {
     console.error('[Zhihu Search Popup] Start sync error:', e);
@@ -391,8 +392,24 @@ function createResultItem(item, query) {
 
   // 点击打开知乎原文
   div.addEventListener('click', () => {
-    const url = item.url || `https://www.zhihu.com/${item.type}/${item.id}`;
-    chrome.tabs.create({ url });
+    let url = item.url;
+    // 兜底：如果url为空，从type和id构造
+    if (!url) {
+      const rawId = item.id ? item.id.replace(/^(answer_|article_)/, '') : '';
+      url = `https://www.zhihu.com/${item.type}/${rawId}`;
+    }
+    // 确保是绝对URL
+    if (!url.startsWith('http')) {
+      url = `https://www.zhihu.com${url}`;
+    }
+    // api.zhihu.com 的API地址转换为 www.zhihu.com
+    if (url.includes('api.zhihu.com')) {
+      url = url.replace('api.zhihu.com', 'www.zhihu.com');
+      url = url.replace('/answers/', '/answer/');
+    }
+    chrome.tabs.create({ url }).catch(err => {
+      console.error('[Zhihu Search] Failed to open tab:', err);
+    });
   });
 
   return div;

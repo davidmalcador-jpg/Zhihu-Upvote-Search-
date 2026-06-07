@@ -57,8 +57,19 @@ function extractArticle(item) {
 
   const id = 'answer_' + target.id;
   const title = target.question?.title || '无标题';
-  const url = target.url
-    || `https://www.zhihu.com/question/${target.question?.id}/answer/${target.id}`;
+  // 确保URL是绝对路径且是web页面链接（知乎API可能返回相对路径或api.zhihu.com的API地址）
+  let rawUrl = target.url
+    || `/question/${target.question?.id}/answer/${target.id}`;
+  // 如果URL不是http开头，补充域名
+  if (!rawUrl.startsWith('http')) {
+    rawUrl = `https://www.zhihu.com${rawUrl}`;
+  }
+  // api.zhihu.com 的API地址转换为 www.zhihu.com 的web页面
+  if (rawUrl.includes('api.zhihu.com')) {
+    rawUrl = rawUrl.replace('api.zhihu.com', 'www.zhihu.com');
+    rawUrl = rawUrl.replace('/answers/', '/answer/');
+  }
+  const url = rawUrl;
   const content = target.content || target.excerpt || '';
   const author = target.author?.name || '';
   // action_time 是赞同时间

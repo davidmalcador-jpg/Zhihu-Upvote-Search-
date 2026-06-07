@@ -1,0 +1,27 @@
+{
+  "name": "zhihu-upvote-search",
+  "version": "1.0.0",
+  "description": "抓取知乎用户所有**赞同**（点赞）过的文章/回答，支持中文全文搜索。",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidmalcador-jpg/Zhihu-Upvote-Search-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/davidmalcador-jpg/Zhihu-Upvote-Search-/issues"
+  },
+  "homepage": "https://github.com/davidmalcador-jpg/Zhihu-Upvote-Search-#readme",
+  "dependencies": {
+    "docx": "^9.7.1"
+  }
+}

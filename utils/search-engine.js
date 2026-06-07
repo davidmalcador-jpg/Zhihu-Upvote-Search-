@@ -56,7 +56,7 @@ async function rebuildIndex() {
     id: a.id,
     title: a.title || '',
     content: a.content || '',
-    url: a.url || '',
+    url: normalizeUrl(a.url),
     type: a.type || '',
     author: a.author || '',
     votedAt: a.votedAt || ''
@@ -77,7 +77,7 @@ function addToIndex(article) {
       id: article.id,
       title: article.title || '',
       content: article.content || '',
-      url: article.url || '',
+      url: normalizeUrl(article.url),
       type: article.type || '',
       author: article.author || '',
       votedAt: article.votedAt || ''
@@ -99,7 +99,7 @@ function addBatchToIndex(articles) {
     id: a.id,
     title: a.title || '',
     content: a.content || '',
-    url: a.url || '',
+    url: normalizeUrl(a.url),
     type: a.type || '',
     author: a.author || '',
     votedAt: a.votedAt || ''
@@ -215,6 +215,22 @@ function getIndexedCount() {
   return searchEngine.documentCount;
 }
 
+/**
+ * 规范化URL：确保是 www.zhihu.com 的绝对web页面地址
+ */
+function normalizeUrl(url) {
+  if (!url) return '';
+  let result = url;
+  if (!result.startsWith('http')) {
+    result = `https://www.zhihu.com${result}`;
+  }
+  if (result.includes('api.zhihu.com')) {
+    result = result.replace('api.zhihu.com', 'www.zhihu.com');
+    result = result.replace('/answers/', '/answer/');
+  }
+  return result;
+}
+
 // Export for service worker context
 if (typeof self !== 'undefined') {
   self.initSearchEngine = initSearchEngine;
@@ -223,6 +239,7 @@ if (typeof self !== 'undefined') {
   self.addBatchToIndex = addBatchToIndex;
   self.search = search;
   self.generateSnippet = generateSnippet;
+  self.normalizeUrl = normalizeUrl;
   self.getSearchEngine = getSearchEngine;
   self.getIndexedCount = getIndexedCount;
 }
